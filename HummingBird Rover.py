@@ -13,6 +13,7 @@ def on_button_pressed_b():
     hummingbird.set_rotation_servo(FourPort.ONE, -100)
 input.on_button_pressed(Button.B, on_button_pressed_b)
 
+index = 0
 hummingbird.start_hummingbird()
 
 def on_every_interval():
@@ -36,6 +37,7 @@ def on_every_interval4():
 loops.every_interval(500, on_every_interval4)
 
 def on_forever():
+    global index
     if hummingbird.get_sensor(SensorType.DISTANCE, ThreePort.ONE) < 15:
         hummingbird.set_rotation_servo(FourPort.ONE, 0)
         hummingbird.set_rotation_servo(FourPort.TWO, 0)
@@ -48,11 +50,31 @@ def on_forever():
         basic.pause(1000)
         hummingbird.set_position_servo(FourPort.THREE, 90)
         basic.pause(1000)
-        hummingbird.set_rotation_servo(FourPort.TWO, -100)
-        hummingbird.set_rotation_servo(FourPort.ONE, 100)
-        basic.pause(1000)
-        hummingbird.set_rotation_servo(FourPort.TWO, 100)
-        hummingbird.set_rotation_servo(FourPort.ONE, 100)
+        index = 5
+        while index != 0:
+            hummingbird.set_rotation_servo(FourPort.TWO, -100)
+            hummingbird.set_rotation_servo(FourPort.ONE, 100)
+            index = 5
+            basic.pause(1000)
+            hummingbird.set_rotation_servo(FourPort.TWO, -100)
+            hummingbird.set_rotation_servo(FourPort.ONE, 100)
+            basic.pause(1000)
+            index = 4
+            hummingbird.set_rotation_servo(FourPort.ONE, 100)
+            hummingbird.set_rotation_servo(FourPort.TWO, -100)
+            basic.pause(1000)
+            index = 3
+            hummingbird.set_rotation_servo(FourPort.ONE, 100)
+            hummingbird.set_rotation_servo(FourPort.TWO, 100)
+            basic.pause(1000)
+            index = 2
+            hummingbird.set_rotation_servo(FourPort.TWO, 100)
+            hummingbird.set_rotation_servo(FourPort.TWO, 100)
+            index = 1
+            basic.pause(1000)
+            hummingbird.set_rotation_servo(FourPort.TWO, 100)
+            hummingbird.set_rotation_servo(FourPort.TWO, 100)
+            index = 0
     else:
         hummingbird.set_rotation_servo(FourPort.TWO, 100)
         hummingbird.set_rotation_servo(FourPort.ONE, -100)
